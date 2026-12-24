@@ -3,6 +3,16 @@
 This file uses ASD-STE100 Simplified Technical English.
 Every release can break the previous one. Update each consumer project when you upgrade.
 
+## Unreleased
+
+- Add the command `python -m skellybench tracker-run`. It benchmarks a person detector in skellytracker,
+  on each execution provider that you name, and writes schema 3 accuracy and performance reports.
+  skellybench runs skellytracker as a subprocess and does not import it.
+- `execution` can have `cpu_nodes`, `cpu_op_types` and `cpu_threads`. The benchmark page shows a warning
+  when a GPU run has operators on the CPU.
+- The benchmark page shows the skellytracker, OpenCV and `onnxruntime-windowsml` versions.
+- `python -m skellybench capabilities` reports `runners.skellytracker`.
+
 ## 0.4.0
 
 Stage timings and the dataset of each report.

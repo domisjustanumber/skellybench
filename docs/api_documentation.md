@@ -151,6 +151,14 @@ The benchmark page shows `collected_by` and the container image.
 
 `label` is `"<provider label> (<device short name>)"`. Charts use it as the category.
 
+Three more fields are optional:
+
+| Field | Meaning |
+|---|---|
+| `cpu_nodes` | The number of model operators that ran on the CPU, or `null`. The page shows a warning when it is not 0 for a GPU device. |
+| `cpu_op_types` | The types of these operators. |
+| `cpu_threads` | The threads of the session on the CPU provider, or `null`. |
+
 ## Benchmark report
 
 ```json
@@ -398,6 +406,59 @@ A model report has a top-level `dataset` block. It comes from its own accuracy p
 
 The model page shows the dataset in the header and in the accuracy section.
 The family overview shows each dataset of its models in the header.
+
+## Benchmark a detector in skellytracker
+
+`python -m skellybench tracker-run` benchmarks a person detector. For each detector and each execution
+provider it writes one accuracy report and one performance report. skellybench does not import
+skellytracker. It runs `python -m skellytracker run` as a subprocess, and reads the timing file
+(`skellytracker.timing/1`) and the boxes tap (`skellytracker.tap/1`). It ignores a key that it does not
+know. It refuses another `schema` value.
+
+| Option | Meaning |
+|---|---|
+| `--tracker-python` | The interpreter of an environment that has skellytracker |
+| `--detector` | `<key>:<size>:<precision>`. Repeatable. |
+| `--ep` | A provider key of skellytracker, for example `trt-rtx`. Repeatable. |
+| `--coco`, `--images` | The annotation file and the image folder |
+| `--dataset` | The dataset name for the reports |
+| `--exports` | The reports go to `<exports>/<model name of the key>/benchmarks/` |
+| `--images-limit` | A stride sample of the images, for a quick check |
+| `--speed-images` | The number of images in one speed pass. Default: 500 |
+| `--passes` | The number of speed passes. Default: 5 |
+
+The two reports use two pipeline files, because one file cannot give a correct value for both:
+
+| | Accuracy | Performance |
+|---|---|---|
+| Score threshold | 0.01 | The value that the model ships with |
+| Boxes for each image | 100 at most | 1 |
+| Processes | 1 | One for each pass |
+
+The template `det@1` names this pair of files. A change of a parameter needs a new version of the template.
+It supports a detector with an NMS decode only.
+
+Rules for the timing:
+
+- The time of a span is `end_ns` - `start_ns`. `ms_per_image` is the mean of the span `pipeline.run`. It is
+  not the sum of the stages.
+- The first image of each process is left out.
+- skellytracker reads and decodes the image file before the timed call. The protocol gives this as the
+  excluded stage `image_read`.
+- A performance report holds the timing of the median pass. `pass_ms_per_image` holds the mean of each pass.
+  `cv` is the standard deviation of these means, divided by their mean.
+
+Rules for a failure:
+
+- A result is not measured when skellytracker fails, when it used another provider or another image list, or
+  when a span or a tap row is missing. The report then has the status `error` and the reason. The status is
+  `unavailable` when skellytracker gives the exit code 3. The other providers continue.
+- A failed run does not name its model file. Its report takes the `subject` from another provider that ran the
+  same detector in the same command. When no provider ran it, the command writes no report for it.
+- The exit code of the command is 0 only when each result is measured.
+
+`environment` describes the environment of skellytracker. Its `package_sources.skellytracker` holds the
+commit, and `dirty` tells whether the checkout had changes. `run.producer` describes skellybench.
 
 ## CUDA device probe
 

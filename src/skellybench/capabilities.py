@@ -62,6 +62,7 @@ def capabilities() -> dict[str, Any]:
             "docker": "skellybench.probes.docker",
             "cuda_devices": True,
         },
+        "runners": {"skellytracker": {"command": "tracker-run", "templates": ["det@1"]}},
         "optional_dependencies": {"scoring": "faster-coco-eval"},
     }
 

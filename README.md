@@ -45,6 +45,7 @@ Paths are relative to `src/skellybench/`.
 | `protocol.py` | Protocol blocks and stable IDs |
 | `predictions.py` | Columnar gzip+base64 predictions files |
 | `reports.py` | Builds, writes, supersedes, and scans reports |
+| `tracker.py` | Runs skellytracker as a subprocess, and writes benchmark reports from its files |
 | `scoring/` | COCO scoring and self-vs-parent comparison |
 | `render/` | HTML pages: benchmark, model, run summary, family overview |
 | `probes/local.py` | Standalone probes for this machine and its Python environment |
@@ -94,6 +95,16 @@ Version 0.3.0 added `environment.external`, `accuracy.method`, `pairs.cross_run`
 Version 0.4.0 added `performance.stage_timings`, `performance.stage_providers`,
 `performance.excluded_ms_per_image`, `protocol.stage_definitions`, `dataset.annotation_file`,
 `dataset.categories`, `model_report.dataset`, `render.stage_breakdown`, and `render.key_value_blocks`.
+
+## Benchmark a detector in skellytracker
+
+```powershell
+python -m skellybench tracker-run --tracker-python <python> --detector yolox-person@openmmlab-exporter:m:fp16 --ep cpu --ep cuda --coco instances_val2017.json --images val2017 --dataset coco-val2017 --exports exports
+```
+
+`<python>` is the interpreter of an environment that has skellytracker. The command needs the `scoring`
+extra. Add `--images-limit 100` for a quick check.
+[The API document](docs/api_documentation.md#benchmark-a-detector-in-skellytracker) gives the method.
 
 ## Development
 

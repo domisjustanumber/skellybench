@@ -47,6 +47,14 @@ This contract applies to every report that skellybench writes: schema version 3.
 - The `execution` block links the execution provider to the physical device.
   A GPU device carries the UUID of a `host.gpus` entry.
 
+## Reports from skellytracker
+
+- Read only the timing file and the tap folder of skellytracker. Do not import skellytracker.
+- Use one pipeline file for accuracy and another one for performance.
+- Do not write a measured report when the run used another provider or another image list.
+- Record the skellytracker commit and each package version of its environment.
+- Do not make up the model file of a failed run. Write no report when it is not known.
+
 ## Environments
 
 - Build the `environment` block of a local process from the probes with `build_environment`.

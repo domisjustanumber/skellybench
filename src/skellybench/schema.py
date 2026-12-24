@@ -288,6 +288,8 @@ def validate_execution(execution: Any, path: str = "execution") -> None:
         _optional_str(device.get("name"), f"{path}.device.name")
         _optional_str(device.get("host_gpu_uuid"), f"{path}.device.host_gpu_uuid")
     _mapping(block.get("drivers", {}), f"{path}.drivers")
+    _optional_int(block.get("cpu_nodes"), f"{path}.cpu_nodes")
+    _optional_int(block.get("cpu_threads"), f"{path}.cpu_threads", minimum=1)
     _str(block.get("label"), f"{path}.label")
 
 

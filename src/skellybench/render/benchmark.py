@@ -27,7 +27,8 @@ from .common import (
     value_html,
 )
 
-KEY_PACKAGES = ("onnxruntime", "onnxruntime-gpu", "torch", "torchvision", "numpy", "onnx", "faster-coco-eval")
+KEY_PACKAGES = ("skellytracker", "opencv-contrib-python", "opencv-python", "onnxruntime", "onnxruntime-gpu",
+                "onnxruntime-windowsml", "torch", "torchvision", "numpy", "onnx", "faster-coco-eval")
 
 
 def reproduction_rows(run: Mapping[str, Any], environment: Mapping[str, Any], execution: Mapping[str, Any] | None,
@@ -168,6 +169,9 @@ def render_benchmark_html(
     if report["status"] != "measured":
         parts.append(f'<div class="banner fail">{esc(report["status"])}: {esc(report.get("reason"))}</div>')
     device = execution.get("device") or {}
+    if device.get("kind") == "gpu" and execution.get("cpu_nodes"):
+        parts.append(f'<div class="banner warn">{esc(execution["cpu_nodes"])} operators ran on the CPU and not on the GPU: '
+                     f'{esc(", ".join(execution.get("cpu_op_types") or []))}</div>')
     parts.append(cards([
         ("Model", link(model_href, subject.get("model_report_id"))),
         ("Artifact", f"{esc(artifact.get('filename'))}<br><span class='muted'>{fmt_bytes(artifact.get('size_bytes'))}</span>"),
