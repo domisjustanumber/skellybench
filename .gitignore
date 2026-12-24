@@ -7,3 +7,20 @@ dist/
 .venv/
 .verify/
 *.tmp
+# kit:ignores
+# Local working notes (decision 0001)
+plans/
+
+# Claude Code: .claude/skills is a local link to .agents/skills, or a copy (tools/link_skills.py).
+# That folder, local settings and worktrees stay out of git.
+.claude/
+
+# Secrets and private data (decision 0001). Never commit them.
+.env*
+*.pem
+*.key
+.private-terms
+# /kit
+
+# Research data with attributes of real people. It stays local (ADR-E3SY).
+research/human-dataset-coverage/

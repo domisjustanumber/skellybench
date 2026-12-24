@@ -19,11 +19,11 @@ scoring = ["faster-coco-eval==1.8.0"]
 skellybench = "skellybench.__main__:main"
 
 [dependency-groups]
-dev = ["pytest==9.1.1", "faster-coco-eval==1.8.0"]
+dev = ["pytest==9.1.1", "faster-coco-eval==1.8.0", "pre-commit==4.6.2"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/skellybench"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "tools/tests"]
 addopts = "-q"
