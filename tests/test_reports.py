@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import (
+from tests.conftest import (
     RUN_ID,
     context,
     execution,
@@ -113,7 +113,7 @@ def test_parent_sha_must_match_conversion_input(family: Path) -> None:
 def test_reports_reject_absolute_paths(family: Path) -> None:
     lineage = _lineage(family)
     broken = copy.deepcopy(lineage["fp32"])
-    broken["creation"]["run"]["command"] = "C:\\Users\\Dom\\uv.exe run"
+    broken["creation"]["run"]["command"] = "C:\\Users\\user\\uv.exe run"
     with pytest.raises(SkellybenchValidationError, match="absolute local path"):
         validate_model_report(broken)
 

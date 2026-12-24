@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from conftest import context, execution, sha, subject, write_performance
+from tests.conftest import context, execution, sha, subject, write_performance
 from skellybench.render import render_family
 from skellybench.render.overview import best_for_target, frontier_groups, knee, overview_rows, pareto_frontier
 from skellybench.reports import build_benchmark_report, scan_family, write_benchmark_report
-from test_reports import _lineage
+from tests.test_reports import _lineage
 
 
 def _row(name: str, ips: float, ap: float, p50: float | None = None) -> dict:

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import context, execution, local_probe, metrics, sha, subject
+from tests.conftest import context, execution, local_probe, metrics, sha, subject
 from skellybench import SkellybenchValidationError, blocks
 from skellybench.reports import build_benchmark_report
 from skellybench.render import render_benchmark_html
@@ -76,7 +76,7 @@ def test_benchmark_page_shows_collector_and_container_image() -> None:
 
 # --- changes 2 and 3: method, shared evaluation and pairs across runs -----------------------------
 
-from conftest import METHOD, onnx_model, source_model, write_accuracy  # noqa: E402
+from tests.conftest import METHOD, onnx_model, source_model, write_accuracy  # noqa: E402
 from skellybench.protocol import accuracy_protocol  # noqa: E402
 from skellybench.reports import report_id_for, write_model_report  # noqa: E402
 from skellybench.render import render_family  # noqa: E402
@@ -215,7 +215,7 @@ def test_score_columns_takes_category_ids(tmp_path: Path) -> None:
 
 # --- change 5: notes --------------------------------------------------------------------------------
 
-from test_reports import _lineage  # noqa: E402
+from tests.test_reports import _lineage  # noqa: E402
 
 
 def test_notes_reach_model_page_and_overview(family: Path) -> None:
@@ -248,7 +248,7 @@ def test_empty_notes_are_rejected(family: Path) -> None:
 
 # --- change 7: excluded stages ----------------------------------------------------------------------
 
-from conftest import performance_protocol, write_performance  # noqa: E402
+from tests.conftest import performance_protocol, write_performance  # noqa: E402
 from skellybench.protocol import PerformanceProtocol  # noqa: E402
 
 

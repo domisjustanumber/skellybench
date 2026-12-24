@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import GPU_UUID, context, execution, local_probe
+from tests.conftest import GPU_UUID, context, execution, local_probe
 from skellybench import blocks
 from skellybench._internal.io import write_json_once
 from skellybench.paths import (

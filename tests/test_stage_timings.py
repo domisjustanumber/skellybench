@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from conftest import (
+from tests.conftest import (
     EVALUATION,
     NULL_STAGES,
     STAGE_DEFINITIONS,
@@ -170,7 +170,7 @@ def test_accuracy_protocol_takes_optional_stage_definitions() -> None:
 
 
 def test_accuracy_report_with_measured_stages_needs_definitions(family) -> None:
-    from conftest import write_accuracy
+    from tests.conftest import write_accuracy
     from skellybench._internal.io import read_json
 
     report = read_json(write_accuracy(family, context(), subject("a", sha("a")), execution(context()["host"]), 0.5))

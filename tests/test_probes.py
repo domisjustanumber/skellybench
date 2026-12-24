@@ -105,19 +105,19 @@ def test_launch_command_finds_uv_grandparent_on_windows() -> None:
         {"pid": 3, "ppid": 2, "name": "python.exe", "command": r'"C:\py\python.exe" export_all.py'},
         {"pid": 2, "ppid": 1, "name": "python.exe", "command": r'"C:\repo\.venv\Scripts\python.exe" export_all.py'},
         {"pid": 1, "ppid": 0, "name": "uv.exe",
-         "command": r'"C:\Users\Dom\.local\bin\uv.exe" run python export_all.py --coco-root D:\data\coco --sizes nano'},
+         "command": r'"C:\Users\user\.local\bin\uv.exe" run python export_all.py --coco-root D:\data\coco --sizes nano'},
     ]}
     command = local.launch_command(system="Windows", windows_info=snapshot)
     assert command == "uv run python export_all.py --coco-root coco --sizes nano"
 
 
 def test_launch_command_falls_back_to_orig_argv(tmp_path: Path) -> None:
-    command = local.launch_command(system="Linux", root=tmp_path, orig_argv=["/usr/bin/python3", "/home/x/export_all.py", "--fp32"])
+    command = local.launch_command(system="Linux", root=tmp_path, orig_argv=["/usr/bin/python3", "/home/user/export_all.py", "--fp32"])
     assert command == "python export_all.py --fp32"
 
 
 def test_launch_command_walks_linux_proc(tmp_path: Path) -> None:
-    for pid, ppid, argv in ((30, 20, ["/venv/bin/python", "export_all.py"]), (20, 1, ["/home/u/.cargo/bin/uv", "run", "export_all.py"])):
+    for pid, ppid, argv in ((30, 20, ["/venv/bin/python", "export_all.py"]), (20, 1, ["/home/user/.cargo/bin/uv", "run", "export_all.py"])):
         directory = tmp_path / "proc" / str(pid)
         directory.mkdir(parents=True)
         (directory / "stat").write_text(f"{pid} (x) S {ppid} 0 0")
@@ -157,7 +157,7 @@ def test_package_sources_record_git_commit_and_hide_local_paths() -> None:
     distributions = [
         _Distribution("skellybench", "0.1.0", {"url": "https://github.com/x/skellybench.git",
                                                 "vcs_info": {"vcs": "git", "commit_id": "7eb6bde"}}),
-        _Distribution("My_Lib", "1.0", {"url": "file:///C:/Users/Dom/GitHub/my-lib", "dir_info": {"editable": True}}),
+        _Distribution("My_Lib", "1.0", {"url": "file:///C:/Users/user/GitHub/my-lib", "dir_info": {"editable": True}}),
         _Distribution("numpy", "2.5.4"),
     ]
     assert local.installed_packages(distributions=distributions) == {"my-lib": "1.0", "numpy": "2.5.4", "skellybench": "0.1.0"}

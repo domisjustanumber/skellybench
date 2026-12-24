@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from conftest import PERSON, context, dataset, execution, performance_dataset, sha, subject, write_accuracy
+from tests.conftest import PERSON, context, dataset, execution, performance_dataset, sha, subject, write_accuracy
 from skellybench import SkellybenchValidationError, blocks
 from skellybench._internal.io import read_json
 from skellybench.schema import validate_benchmark_report, validate_dataset, validate_model_report
-from test_reports import _lineage
+from tests.test_reports import _lineage
 
 
 def test_accuracy_dataset_needs_annotation_file_categories_and_annotation_hash() -> None:

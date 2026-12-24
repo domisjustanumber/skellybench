@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from conftest import (
+from tests.conftest import (
     NULL_STAGES,
     RUN_ID,
     context,
@@ -21,7 +21,7 @@ from skellybench.protocol import PerformanceProtocol
 from skellybench.render import render_benchmark_html, render_family, write_run_summary
 from skellybench.render.common import stage_timing, value_html
 from skellybench.reports import build_benchmark_report
-from test_reports import _lineage
+from tests.test_reports import _lineage
 
 NESTED_METHOD = {"decode": {"kind": "rtmdet", "score_threshold": 0.001, "nms": {"iou_threshold": 0.65, "max_per_image": 300},
                             "classes": [0], "agnostic": False, "pre_nms": None},
