@@ -21,6 +21,7 @@ These entries are `accepted`.
 |---|----------|--------|
 | [0001](entries/0001-decision-log-agents-md-and-private-data.md) | Decision log and its rules; `AGENTS.md` files hold the instructions; `plans/` is local; no private data | accepted |
 | [E3SY](entries/E3SY-skellybench-takes-the-agents-and-adr-kit.md) | skellybench takes the agents and ADR kit: the binding documents, the PR kinds, the push approval, the skipped parts and the local research data | accepted |
+| [NA0G](entries/NA0G-skellytracker-runs-the-models.md) | skellytracker is the only runner of a converted model; skellybench reads its timing and tap files; accuracy and speed use different pipeline files | accepted |
 
 ### Proposed
 

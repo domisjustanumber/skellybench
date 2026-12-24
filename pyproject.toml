@@ -27,3 +27,8 @@ packages = ["src/skellybench"]
 [tool.pytest.ini_options]
 testpaths = ["tests", "tools/tests"]
 addopts = "-q"
+
+# The commit of the specs of each file that skellybench reads: timing.md and taps.md of tracker-pipelines.
+[tool.skellyspecs]
+repository = "https://github.com/domisjustanumber/skellyspecs"
+commit = "492e3f18c490003a1b1651273fc4ec9abc2c1fd0"

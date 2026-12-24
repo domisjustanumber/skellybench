@@ -5,7 +5,7 @@
 
 [sync]
 # adopt = ["AGENTS.md#writing-rules"]  # Only these unit IDs of the kit manifest. Default: all units.
-# This repository has no app UI, no certify self-test and no release process, and it reads no file of a skellyspecs spec.
+# This repository has no app UI, no certify self-test and no release process, but it reads the timing and tap files of skellyspecs.
 # tools/release.py stays: the hook block local-hooks runs its check, which passes with no bumpver config.
 skip = [
     # The UI style system
@@ -23,8 +23,6 @@ skip = [
     ".agents/skills/verify-on-other-systems/SKILL.md",
     "certify-tree-rule.toml#certify-tree-rule",
     "certify-tree-rule-cases.toml",
-    # The file format rule. Take it in the change that adds a reader for skellytracker files.
-    "AGENTS.md#file-formats",
     # The versions and releases of a repository
     "AGENTS.md#versions",
     "towncrier.toml",
@@ -131,6 +129,7 @@ values = "e90302cfd02079758c614785ace02a0390e1fb284f9b402160738e8815830858"
 ".pre-commit-config.yaml#local-hooks" = "eb534e4a9298cbd584c319de574af1a499525637751d6dc0b85c4c3d146f6142"
 ".pre-commit-config.yaml#skills-link-hook" = "0f86665dda3b4ba68bbb38798ed3e0543921e962456063f6e958274ee67b50d4"
 "AGENTS.md#decision-log" = "11473c740626247bf59acf286e4456a72ff2de200a85d4b1e22618a94a3aa4a3"
+"AGENTS.md#file-formats" = "da7cbf74c7f56e0ee16ecb3b37b6c48a7e7b111c591416e4530ab6205f806cb5"
 "AGENTS.md#kit-text" = "f59ee971f1c2b897400aeac72bab8b5017a7e566b3d574c07e1f6f6e5b48d8f2"
 "AGENTS.md#line-ends" = "efd65fe70060456f6329529f4f48bb8aa9e216fe54e1bf33d07d963918c80a48"
 "AGENTS.md#plans-folder" = "0ae7834c5720729a5ceffae6a84a204815ded4c27ec7b63d1b46e6472e50f741"

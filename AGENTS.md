@@ -15,7 +15,8 @@ The STE rule does not apply to an imported skill. Its text stays as its source w
 
 skellybench writes model reports and benchmark reports, scores COCO detections and probes the
 environment. A producer, for example a model exporter, gives it plain dictionaries. It validates them,
-writes each JSON report one time and renders HTML pages from the JSON. It does not run a model.
+writes each JSON report one time and renders HTML pages from the JSON. It does not run a model itself.
+The command `tracker-run` starts skellytracker as a subprocess and reads its files.
 The FreeMoCap project uses the reports to choose the models, the sizes and the execution providers that
 it ships. [`README.md`](README.md) gives the package layout.
 
@@ -92,6 +93,7 @@ A blocked request fails the test.
 [`docs/api_documentation.md`](docs/api_documentation.md) are the binding documents. When the code and
 one of them do not agree, the document is correct.
 Change the binding documents in the same PR as a change of the report format or of the API.
+Do not import skellytracker. Read only its timing and tap files.
 The core package uses only the standard library. Import `faster-coco-eval` only in `scoring/`.
 Each file of `probes/` is standalone. It must not import another skellybench module.
 A JSON report is written one time. Do not change or overwrite a written report.
@@ -113,6 +115,16 @@ this repository.
 To take a newer kit, run `uv run python tools/kit_sync.py pull`. It takes the newest kit release.
 Name the kit version and the kit commit in the commit that takes it, for example
 `Take kit version 1.2.0.`
+<!-- /kit -->
+
+<!-- kit:file-formats -->
+The repository `skellyspecs` owns the format of each file that another program reads: a field, a
+value, a name, a unit and the version.
+Before you change what the code writes to such a file, follow "Change what the code writes" in
+`implementer-guide.md` of `skellyspecs`. The spec change lands there first. Then one commit here
+changes the code, the pin and the declared versions in `[tool.skellyspecs]` of `pyproject.toml`.
+A suite of `skellyspecs` that fails after a code change shows a defect of the code. A new row in the
+expected results needs the agreement of the user.
 <!-- /kit -->
 
 <!-- kit:line-ends -->
